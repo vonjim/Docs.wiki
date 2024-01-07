@@ -1,81 +1,81 @@
-#! /usr/bin/env bash 								--- The pathname to the program to run to interpret the script. Scripts do not need to end in .sh
-# chmod +x mybashfile								--- change file properties to make it executable
-# bash												--- Starts a new bash shell. 
-# exit 												--- close current bash shell process
-# PATH=$PATH:$HOME/mybin							--- Add a new directory for PATH to look for user specific programs, separated by :
+`#! /usr/bin/env bash `								--- The pathname to the program to run to interpret the script. Scripts do not need to end in .sh  
+`chmod +x mybashfile`							--- change file properties to make it executable  
+`bash`											--- Starts a new bash shell.   
+`exit`											--- close current bash shell process  
+`PATH=$PATH:$HOME/mybin`						--- Add a new directory for PATH to look for user specific programs, separated by :  
 
 
-****** REDIRECTION ****** 
-Used to send streams to and from files
-cat /etc/file 1> output.txt 2> error.txt 			--- Redirection of stdout '1>' and stderr '2>'
-cat /etc/file &> output.txt							--- Redirecting both stdout and stderr to the same file
-cat < file.txt										--- Input redirection stdin
-file.txt << endText 								--- Allows us to input text up to a specific input string 'endText' in this case
-command1 |& command2								--- pipe stdrr and stdout outputs to command2
-command & >> file									--- append stderr and stdout output to file
+****** **REDIRECTION** ******  
+Used to send streams to and from files  
+`cat /etc/file 1> output.txt 2> error.txt` 			--- Redirection of stdout '1>' and stderr '2>'  
+`cat /etc/file &> output.txt`							--- Redirecting both stdout and stderr to the same file  
+`cat < file.txt	`									--- Input redirection stdin  
+`file.txt << endText` 								--- Allows us to input text up to a specific input string 'endText' in this case  
+`command1 |& command2`							--- pipe stdrr and stdout outputs to command2  
+`command & >> file`								--- append stderr and stdout output to file  
 
 
 Bash commands can be built in to the shell or can be run as a command originating from outside the shell
 The command verion may have more functionality and therefore may want to be called instead. By defaul it will run the builtin version.
 
-To run the command version:
-# command echo hello
-# builtin echo hello
+To run the command version:  
+`command echo hello`  
+`builtin echo hello`  
 
-To disable or reenable the builtin version of echo
-# enable -n echo
-# enable echo
+To disable or reenable the builtin version of echo  
+`enable -n echo`  
+`enable echo`  
 
-# help												--- displays the list of builtin shell commands 
-To see where the command is being called from 
-# command -V echo
-
-
-****** BRACE EXPANSION ****** 
-Braces behave like a for loop. It will run a command, iterating though a sequence within 
-# echo {1..4} = 1 2 3 4
-# echo {cat,dog,fox} = cat dog fox
-# echo {a..z..2}									--- iterates every 2nd letter
-# touch file_{1..c}{a..c}							--- Similar to a nested for loop
+`help`											--- displays the list of builtin shell commands  
+To see where the command is being called from   
+`command -V echo`
 
 
-****** PARAMATER EXPANSION ****** 
-Recalls stored values and transform them in various ways
-# greeting="Hello There!"
-# echo $greeting = Hello There!
-# echo ${greeting} = Hello There!					--- Except this allows us to perform operations on the string
-# echo ${greeting:6} = There!						--- Start at the 6th element
-# echo ${greeting/There/All} = Hello All!			--- Word substitution
+****** **BRACE EXPANSION** ******  
+Braces behave like a for loop. It will run a command, iterating though a sequence within  
+`# echo {1..4} = 1 2 3 4`  
+`# echo {cat,dog,fox} = cat dog fox`  
+`# echo {a..z..2}	`						--- iterates every 2nd letter  
+`# touch file_{1..c}{a..c}`						--- Similar to a nested for loop  
 
 
-****** COMMAND SUBSTITUTION ****** 
-Used to capture the output of one command to be used in another command
-# output.txt < "The kernal is $(uname -r)"
-# output.txt < "The kernal is `uname -r`"			--- `cmd` is the same as $(cmd)
-# echo "Printing from Python: $(python3 -c 'print("Hello World!")')"
+******** **PARAMATER EXPANSION** ********  
+Recalls stored values and transform them in various ways  
+**`# greeting="Hello There!"`**  
+**`# echo $greeting = Hello There!`**  
+**`# echo ${greeting} = Hello There!`**				--- Except this allows us to perform operations on the string
+**`# echo ${greeting:6} = There!`**				--- Start at the 6th element
+**`# echo ${greeting/There/All} = Hello All!`**			--- Word substitution
 
 
-****** ARITHMETIC EXPANSION ****** 
-Perform mathematical operations on integers
-# echo $(( 2 + 2 )) = 4
+****** **COMMAND SUBSTITUTION** ******  
+Used to capture the output of one command to be used in another command  
+**`# output.txt < "The kernal is $(uname -r)"`**  
+**`# output.txt < "The kernal is `uname -r`"`**			--- `cmd` is the same as $(cmd)  
+**`# echo "Printing from Python: $(python3 -c 'print("Hello World!")')"`**   
 
 
-****** ARITHMETIC EVALUATION ****** 
-Performs a mathematical operation on a variable but does not print to dsiplay
+****** **ARITHMETIC EXPANSION** ******  
+Perform mathematical operations on integers  
+`# echo $(( 2 + 2 )) = 4`  
+
+
+****** **ARITHMETIC EVALUATION** ******  
+Performs a mathematical operation on a variable but does not print to display
 # a=10; (( a+=3 ))									--- The variable does not require a $
 # echo $a = 13
 # let a+=3											--- Similarly using the let command will perform the same arithmetic
 
 
-****** ECHO ****** 
-echo 'version $(uname -r)' 							--- Interprets everything within the quotes as literal
-echo "version $(uname -r)"							--- Will execute the commands within the quotes
-echo -e "\aError!\nSomething\t bad"					--- Interprets escape charaters
-echo -n "Hello!"									--- Removes the automatic newline at the end of the output
-printf "Hello %d %s" $number $name					--- printf allows for more complex print functionality 
+****** `ECHO` ****** 
+`**echo 'version $(uname -r)'**` 					--- Interprets everything within the quotes as literal  
+`**echo "version $(uname -r)"**`							--- Will execute the commands within the quotes  
+`**echo -e "\aError!\nSomething\t bad"**`					--- Interprets escape charaters  
+`**echo -n "Hello!"**`									--- Removes the automatic newline at the end of the output
+`**printf "Hello %d %s" $number $name**`					--- printf allows for more complex print functionality 
 
 
-****** VARIABLES ****** 
+****** **VARIABLES** ******  
 # env												--- Displays all environment variables
 # declare -flag myvar								--- Declare sets conditions on variables such as upper -u, lower -l, or immutable -r 
 # export myvar="123abc"	| declare -x myvar			--- Variables can be made available outside of the shell script by exporting them
