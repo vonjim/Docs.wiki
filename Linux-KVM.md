@@ -1,5 +1,5 @@
 **VIRSH** is a command-line utility for managing VMs controlled by libvirt. Running virsh without any options opens a connection to a local hypervisor (qemu).  
-**LIBVERT** which is a toolkit and API to manage VMs and virtualization platforms. It includes an API, daemon (libvertd) and cmd line utility (virsh).  
+**LIBVERT** is a toolkit and API to manage VMs and virtualization platforms. It includes an API, daemon (libvertd) and cmd line utility (virsh).  
 **QEMU** (quick emulator) is a virtualisation suite for emulating a computers processor.  
 **KVM** (kernal based vm) allows a host to run multiple VMs.  
 
@@ -27,4 +27,27 @@ List of virsh subcommands
 https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/chap-virtualization-managing_guests_with_virsh
 
 
+### INSTALL KVM 
+1. Check to see if hardware support virtualisation in the BIOS. If the command returns a value of 0, your processor is not capable of running KVM.  
+`egrep -c '(vmx|svm)' /proc/cpuinfo`. 
 
+2. Check if the system can use KVM acceleration.  
+`sudo kvm-ok`  
+If kvm-ok returns an error stating KVM acceleration cannot be used, install cpu-checker.  
+`sudo apt install cpu-checker`
+
+3. Install the VM packages  
+`sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager`
+   * qemu-kvm - the emulator itself
+   * libvert-daemon - runs virtualization in the background
+   * bridge-utils - network dependent packages
+   * virt-manager - GUI for working with the VMs
+
+
+### SET USER PERMISSIONS
+
+4. Add users to the libvirt and kvm user groups in order to run virtual machines.  
+`sudo usermod -aG kvm username`  
+`sudo usermod -aG libvert username` 
+
+### 
