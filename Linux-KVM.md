@@ -51,5 +51,6 @@ _NOTE: In virtualisation terminology a VM can also be refered to as a Domains_
 `virsh edit`                                            --- Edit the config file of a running VM.  
 
 
-List of virsh subcommands
-https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/chap-virtualization-managing_guests_with_virsh
+### REFERENCES
+List of virsh subcommands  https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/chap-virtualization-managing_guests_with_virsh
+Kvm/qemu/libvirt install  https://octetz.com/docs/2020/2020-05-06-linux-hypervisor-setup/
