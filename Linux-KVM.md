@@ -10,21 +10,6 @@ virsh -> libvert -> qemu -> kvm -> hardware
 <img width="1026" alt="image" src="https://github.com/vonjim/Docs/assets/18043695/a92afa06-f6c2-4051-a583-b99c3493f17e">
 
 
-_NOTE: In virtualisation terminology a VM can also be refered to as a Domains_
-
-`virsh list`                                            --- List all VMs  
-`virsh nodeinfo`                                        --- Get information about the underlying host (node)  
-`virsh dominfo <<VM_name>> `                            --- Get infomation about the domain/VM. 
-`virsh start / reboot / shutdown <<VM_name>>`
-`virsh net-start / net-create / net-list <<VM_name>>`   --- Netowrk specific operations.  
-`virsh domiflist VSINUMBER`
-
-`virsh dumpxml`                                         --- Export the config file of a running VM.  
-`virsh edit`                                            --- Edit the config file of a running VM.  
-
-
-List of virsh subcommands
-https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/chap-virtualization-managing_guests_with_virsh
 
 
 ### INSTALL KVM 
@@ -50,4 +35,21 @@ If kvm-ok returns an error stating KVM acceleration cannot be used, install cpu-
 `sudo usermod -aG kvm username`  
 `sudo usermod -aG libvert username` 
 
-### 
+
+### COMMON VIRSH COMMANDS
+
+_NOTE: In virtualisation terminology a VM can also be refered to as a Domains_
+
+`virsh list`                                            --- List all VMs  
+`virsh nodeinfo`                                        --- Get information about the underlying host (node)  
+`virsh dominfo <<VM_name>> `                            --- Get infomation about the domain/VM. 
+`virsh start / reboot / shutdown <<VM_name>>`
+`virsh net-start / net-create / net-list <<VM_name>>`   --- Netowrk specific operations.  
+`virsh domiflist VSINUMBER`
+
+`virsh dumpxml`                                         --- Export the config file of a running VM.  
+`virsh edit`                                            --- Edit the config file of a running VM.  
+
+
+List of virsh subcommands
+https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/chap-virtualization-managing_guests_with_virsh
