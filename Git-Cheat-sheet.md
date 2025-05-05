@@ -6,7 +6,7 @@ git config --global user.email "james.comiskey@ibm.com"
 git config --global user.name "James Comiskey"
 ```
 
-Global config settings are saved under the local profile ~/.gitconfig
+Global config settings are saved under the local profile `~/.gitconfig`
 
 
 Copy a github repo to local machine
@@ -24,7 +24,7 @@ To commit the files being worked to the local git repo. Included is a message
 git commit -m "Adding hello_world.py to repo"
 ```
 
-Looking under the hood, the commit adds the new changes as objects in the .git/objects directory
+Looking under the hood, the commit adds the new changes as objects in the `.git/objects` directory
 
 Using git log will keep track of all changes made to the local git repo.
 ```
