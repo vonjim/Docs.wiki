@@ -37,6 +37,6 @@
 
 `docker pull dpage/pgadmin4`  
 `docker run -p 80:80 \`    
-    `-e 'PGADMIN_DEFAULT_EMAIL=pgadmin@james.com' \`  
+    `-e 'PGADMIN_DEFAULT_EMAIL=pgadmin@domain.com' \`  
     `-e 'PGADMIN_DEFAULT_PASSWORD=password' \`  
     `-d dpage/pgadmin4`  
