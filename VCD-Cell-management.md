@@ -22,5 +22,5 @@ Verify the vmware-vcd service is running on the cell by looking for a line in th
 [ /opt/vmware/vcloud-director/logs ]# tail -f cell.log
 Cell startup completed in 3m 33s
 ```
-Verify cell URL is reachable: https://dir082a03.w082.dalpr.dir/provider/login
+Verify cell URL is reachable: https://director-cell-url/provider/login
 
