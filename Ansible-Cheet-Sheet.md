@@ -29,7 +29,7 @@ To read an write yaml files in python use yaml.load(f) and yaml.dump(list[])
    - name: username
      prompt: "Username"
      private: no
-     default: james.comiskey
+     default: user.name
    - name: password
      prompt: "Password"
      private: yes
