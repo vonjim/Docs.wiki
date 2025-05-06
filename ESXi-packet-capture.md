@@ -112,7 +112,7 @@ vmkfstools -x check /vmfs/volumes/my_datastore/my_disk.vmdk (log on to esxi host
 
 Check if VM files are locked by an ESXi host
 ```
-vmfsfilelockinfo -p /vmfs/volumes/my_datastore/my_disk.vmdk -v vcenter_ipaddr -u james.comiskey@pr.dir
+vmfsfilelockinfo -p /vmfs/volumes/my_datastore/my_disk.vmdk -v vcenter_ipaddr -u user@domain.local
 ```
 
 ```
