@@ -8,7 +8,7 @@ virsh -> libvert -> qemu -> kvm -> hardware
 
 NOTE: In virtualisation terminology a VM can also be refered to as a Domain 
 
-
+```
 # sudo virsh list                                            --- List all VMs
 # sudo virsh nodeinfo                                        --- Get information about the underlying host (node) 
 # sudo virsh dominfo <<VM_name>>                             --- Get infomation about the domain/VM
@@ -18,7 +18,7 @@ NOTE: In virtualisation terminology a VM can also be refered to as a Domain
 
 # sudo virsh dumpxml VSIID                                   --- Export the config file of a running VM
 # sudo virsh edit                                            --- Edit the config file of a running VM
-
+```
 
 List of virsh subcommands
 https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/chap-virtualization-managing_guests_with_virsh 
