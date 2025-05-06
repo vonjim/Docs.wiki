@@ -2,8 +2,8 @@
 After installing git, set the global variables
 
 ```
-git config --global user.email "james.comiskey@ibm.com"
-git config --global user.name "James Comiskey"
+git config --global user.email "you@email.com"
+git config --global user.name "Your Name"
 ```
 
 Global config settings are saved under the local profile `~/.gitconfig`
@@ -75,4 +75,4 @@ git fetch githubrepo
 git merge githubrepo
 ```
 
-ssh-keygen -t ed25519 -C "james-comiskey@ibm.github.com"
+ssh-keygen -t ed25519 -C "you@github.com"
